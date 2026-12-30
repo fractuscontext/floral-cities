@@ -38,7 +38,7 @@ This site is built with **Floral Cities**, a cute GeoCities-esque theme for [Hug
 - Multilingual menus with proper Chinese, Japanese and Korean fonts
 - A writings timeline, retro tag bar, licence cards and 88x31 badges
 
-Want one just like it? Grab it from [GitHub](https://github.com/fractuscontext/hugo-theme-floral-cities). It's free and MIT-licensed.
+Want one just like it? Grab it from [GitHub](https://github.com/fractuscontext/floral-cities). It's free and MIT-licensed.
 
 ---
 

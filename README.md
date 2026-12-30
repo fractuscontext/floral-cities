@@ -7,21 +7,21 @@ SPDX-License-Identifier: MIT
 
 A cute, small, GeoCities-esque theme for Hugo.
 
-![Writings timeline grouped by year and month, with pagination and the tag filter bar](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/screenshot.png)
+![Writings timeline grouped by year and month, with pagination and the tag filter bar](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/screenshot.png)
 
 | Dark mode | Image frames and captions |
 | --- | --- |
-| ![Writings in dark mode](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/writings-dark.png) | ![Images in a framed block with file name, type, open button and caption bar](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/post-images.png) |
+| ![Writings in dark mode](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/writings-dark.png) | ![Images in a framed block with file name, type, open button and caption bar](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-images.png) |
 
 | Code blocks | Maths and diagrams |
 | --- | --- |
-| ![Code blocks with file names, language labels and copy buttons](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/post-code.png) | ![KaTeX equations rendered at build time and a Mermaid flowchart](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/post-math.png) |
+| ![Code blocks with file names, language labels and copy buttons](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-code.png) | ![KaTeX equations rendered at build time and a Mermaid flowchart](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-math.png) |
 
 | Licence card |
 | --- |
-| ![Licence card at the end of a post, followed by tags and the footer](https://raw.githubusercontent.com/fractuscontext/hugo-theme-floral-cities/main/images/post-licence.png) |
+| ![Licence card at the end of a post, followed by tags and the footer](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-licence.png) |
 
-Demo: <https://fractuscontext.github.io/hugo-theme-floral-cities>
+Demo: <https://fractuscontext.github.io/floral-cities>
 
 ## Features
 
@@ -45,7 +45,7 @@ Requires Hugo **0.158.0** or newer (the extended edition isn't needed).
 From the root of your Hugo site:
 
 ```bash
-git submodule add https://github.com/fractuscontext/hugo-theme-floral-cities.git themes/floral-cities
+git submodule add https://github.com/fractuscontext/floral-cities.git themes/floral-cities
 ```
 
 Then set `theme: floral-cities` in your site's `hugo.yaml`.

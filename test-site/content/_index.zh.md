@@ -38,7 +38,7 @@ draft = false
 - 多语言菜单，中文、日文、韩文各有合适的字体
 - 文章时间线、复古标签栏、许可证卡片和 88x31 小徽章
 
-也想要一个？到 [GitHub](https://github.com/fractuscontext/hugo-theme-floral-cities) 下载吧，免费，MIT 许可。
+也想要一个？到 [GitHub](https://github.com/fractuscontext/floral-cities) 下载吧，免费，MIT 许可。
 
 ---
 

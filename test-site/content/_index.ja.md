@@ -39,7 +39,7 @@ draft = false
 - 多言語対応で、中国語・日本語・韓国語はそれぞれに合ったフォントで表示されます
 - ほかにも、日記のタイムライン、レトロなタグバー、ライセンス表示、88x31 のバナーなど
 
-気に入ったら [GitHub](https://github.com/fractuscontext/hugo-theme-floral-cities) からどうぞ。MIT ライセンスなので、無料で自由に使えます。
+気に入ったら [GitHub](https://github.com/fractuscontext/floral-cities) からどうぞ。MIT ライセンスなので、無料で自由に使えます。
 
 ---
 
