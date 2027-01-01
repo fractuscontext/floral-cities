@@ -9,40 +9,27 @@ A cute, small, GeoCities-esque theme for Hugo.
 
 ![Writings timeline grouped by year and month, with pagination and the tag filter bar](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/screenshot.png)
 
-| Dark mode | Image frames and captions |
-| --- | --- |
-| ![Writings in dark mode](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/writings-dark.png) | ![Images in a framed block with file name, type, open button and caption bar](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-images.png) |
-
-| Code blocks | Maths and diagrams |
-| --- | --- |
-| ![Code blocks with file names, language labels and copy buttons](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-code.png) | ![KaTeX equations rendered at build time and a Mermaid flowchart](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-math.png) |
-
-| Licence card |
-| --- |
-| ![Licence card at the end of a post, followed by tags and the footer](https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/post-licence.png) |
-
 Demo: <https://fractuscontext.github.io/floral-cities>
 
 ## Features
 
-- Writings timeline grouped by year and month, with smart pagination (`« prev [ 1 ] ... [ 50 ] next »`)
-- Retro tag filter bar (`[ all ] [ tag 1 ] [ tag 2 ]`)
-- Licence card at the end of each post, in the spirit of a REUSE/SPDX header
-- KaTeX maths, rendered at build time (no JavaScript)
-- Mermaid diagrams
-- Code blocks with file name, language, copy and open-in-new-tab buttons
-- 88x31 Web 1.0 footer badges, from local images or external URLs
-- Dark mode that also works without JavaScript
-- Multilingual: Win95-style language dropdown, "Also in" links and `hreflang` tags; untranslated pages fall back to the original language
-- Language-aware CJK fonts: Chinese (Simplified/Traditional), Japanese and Korean each get their own font order, per site or per paragraph
-- Y2K-styled 404 page
-- Looks like 1999, works on modern phones
+| | |
+| --- | --- |
+| KaTeX maths<br>`$e^{i\pi} + 1 = 0$`, no JavaScript needed | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-maths.webp" alt="An inline equation and two framed equations" width="480"> |
+| Mermaid diagrams<br>Straight from a code block | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-mermaid.webp" alt="A flowchart in a framed block with an open in new tab button" width="480"> |
+| Dark mode<br>With or without JavaScript | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-dark.webp" alt="The writings timeline in dark mode" width="480"> |
+| Code blocks<br>With a copy button | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-code.webp" alt="Two highlighted code blocks with language labels and copy buttons" width="480"> |
+| Images with captions<br>`![alt](photo.jpg "Caption")` | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-images.webp" alt="A photo in a frame with its file name, an open in new tab button and a caption" width="480"> |
+| 88x31 badges<br>For your Web 1.0 footer | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-badges.webp" alt="The footer with a cat separator and three 88x31 badges" width="480"> |
+| Licence card<br>At the end of each post | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-licence.webp" alt="A licence card with title, link, author, date and licence" width="480"> |
+| Pagination and tags<br>`[ 1 ] ... [ 6 ] ... [ 13 ]` | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-tags.webp" alt="Page links above a bar of bracketed tags" width="480"> |
+| Many languages<br>With a Win95-style menu | <img src="https://raw.githubusercontent.com/fractuscontext/floral-cities/main/images/feature-languages.webp" alt="A Japanese post with the language menu open" width="480"> |
 
 ## Installation
 
-Requires Hugo **0.158.0** or newer (the extended edition isn't needed).
+### Normal User
 
-From the root of your Hugo site:
+Requires Hugo **0.158.0** or newer (the extended edition isn't needed). From the root of your Hugo site:
 
 ```bash
 git submodule add https://github.com/fractuscontext/floral-cities.git themes/floral-cities
@@ -50,70 +37,139 @@ git submodule add https://github.com/fractuscontext/floral-cities.git themes/flo
 
 Then set `theme: floral-cities` in your site's `hugo.yaml`.
 
+### With Nix
+
+If you hate Git Submodules and use Nix, add this `flake.nix` to the root of your site's Git repo:
+
+```nix
+{
+  inputs = {
+    floral-cities.url = "github:fractuscontext/floral-cities";
+    nixpkgs.follows = "floral-cities/nixpkgs";
+  };
+
+  outputs =
+    { nixpkgs, floral-cities, ... }:
+    let
+      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
+    in
+    {
+      devShells = nixpkgs.lib.genAttrs systems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit (floral-cities.lib) mkRootPath mkDevServer mkGhPages;
+          root = mkRootPath pkgs;
+        in
+        {
+          default = pkgs.mkShellNoCC {
+            packages = [
+              (pkgs.writeShellScriptBin "run-local-server" ''exec ${mkDevServer pkgs root} "$@"'')
+              (pkgs.writeShellScriptBin "build-github-pages" ''exec ${mkGhPages pkgs root} "$@"'')
+            ];
+            # Link theme into themes/
+            shellHook = ''
+              mkdir -p "${root}/themes"
+              ln -sfn ${floral-cities} "${root}/themes/floral-cities"
+            '';
+          };
+        }
+      );
+    };
+}
+```
+
+Set `theme: floral-cities` in your site's `hugo.yaml`, then:
+
+```bash
+printf 'themes/\noutput/\npublic/\n' >> .gitignore
+git add flake.nix
+nix develop
+
+run-local-server                            # preview your site
+build-github-pages -b https://example.org/  # build it into output/
+nix flake update floral-cities              # update the theme
+```
+
 ## Configuration
 
-Everything goes in **your site's** files, not the theme's; the theme's own [`hugo.yaml`](hugo.yaml) only provides defaults. Every key is optional.
-
-### `hugo.yaml`
+### `$SITEROOT/hugo.yaml`
 
 ```yaml
+# Set site address
+baseURL: https://example.org/
+
+# Set title shown in header
+title: My Little Blog
+
+# Set site language
+locale: en-US
+
+# Use this theme
 theme: floral-cities
 
-# Posts per page in Writings
+# Limit how many posts Writings shows per page
 pagination:
   pagerSize: 20
 
+# Add links to navbar, sorted by weight
 menus:
   main:
     - name: Home
       pageRef: /
       weight: 10
     - name: Writings
-      pageRef: /writings         # your blog section's folder
+      pageRef: /writings
       weight: 20
+    - name: About
+      pageRef: /about
+      weight: 30
 
-# KaTeX maths, rendered at build time
 markup:
   goldmark:
+    # Allow raw HTML in Markdown
     renderer:
-      unsafe: true               # also allows raw HTML in content/_index.md
+      unsafe: true
+
+    # Allow {lang="ja"} after paragraphs to set CJK font
     parser:
-      # Allows {lang="ja"} after a paragraph, for language-aware CJK fonts
       attribute:
         block: true
+
+    # Render \( \), \[ \] and $$ $$ as KaTeX at build time
     extensions:
       passthrough:
         enable: true
         delimiters:
           block: [['\[', '\]'], ['$$', '$$']]
-          inline: [['\(', '\)'], ['$', '$']]
-
-# Multilingual (optional); see "Multilingual sites" below
-# defaultContentLanguage: en
-# languages:
-#   en: {weight: 1, label: "English", locale: "en-AU"}
-#   zh: {weight: 2, label: "中文", locale: "zh-TW"}
+          inline: [['\(', '\)']]
 
 params:
-  # The blog section (any folder name): gets the Writings timeline and tag bar
-  mainSections: ["writings"]
+  # Choose folder for posts
+  mainSections: [writings]
 
-  # Licence card fallbacks, for posts that don't set these in front matter
-  author:
-    name: "Your Name"
-    url: "/about/"
-  license: "CC-BY-SA-4.0"
+  # Set default link preview, with image from static/ or assets/
+  description: "A little blog about nothing in particular"
+  images: [images/preview.png]
 
-  # ```mermaid code blocks as diagrams (Mermaid loads from jsDelivr only on pages that use it)
+  # Render ```mermaid code blocks as diagrams
   mermaid:
     enable: true
 
+  # Show separator image from assets/, or "" for plain <hr>
+  # Show 88x31 badges from assets/ or https:// URLs, or [] for none
   footer:
-    separator: images/cat_separator.gif         # omit for a plain <hr>
-    badges:                                     # 88x31 buttons; remove to hide
-      - image: images/pride_flag.gif            # local asset or https:// URL
+    separator: images/cat_separator.gif
+    badges:
+      - image: images/pride_flag.gif
         alt: "Rainbow flag"
-        url: "https://example.org/"             # optional
+        url: "https://example.org/"
+
+# Uncomment to add more languages
+# defaultContentLanguage: en
+# languages:
+#   en: {weight: 1, label: English, locale: en-US}
+#   ja: {weight: 2, label: 日本語, locale: ja-JP, title: わたしの小さなブログ}
 ```
 
 ### Front matter
@@ -124,57 +180,34 @@ title: "My Post"
 description: "Shown under the title, in Writings, and in link previews"
 date: 2026-11-25
 lastmod: 2026-11-26          # "Updated on" date
-hideDate: true               # hide the dates under the title and in the licence card
+hideDate: true               # hide the dates under the title
 tags: [hugo, retro]
 
-# Licence card (falls back to params.author / params.license in hugo.yaml)
-author:
-  name: "Your Name"
-  url: "/about/"             # optional; a plain string also works: author: "Your Name"
-license: "CC BY-SA"          # or reuse: "CC BY-SA"
-#   Shown as its SPDX id and linked to spdx.org: SPDX ids (MIT, Apache-2.0,
-#   CC-BY-SA-4.0) are used as is; Creative Commons short names are converted
-#   (CC BY-SA -> CC-BY-SA-4.0, CC0 -> CC0-1.0; version defaults to 4.0).
-#   For your own text and link: license: {name: "All rights reserved", url: "/about/"}
-copyright: false             # hide the licence card on this post
-
-# Multilingual sites only: links translations whose file names differ
-translationKey: "my-post"
+# Show licence card, if both are set
+# Pick licence id from https://spdx.org/licenses/
+author: "Your Name"          # or {name: "Your Name", url: "/about/"}
+spdx-license-identifier: CC-BY-SA-4.0
 ---
 ```
 
 The homepage is `content/_index.md`; its title is shown above the content, or hidden with `title: ''`.
 
-The footer text is `content/footer.md`. Line breaks are kept, bare URLs are linked, and `{year}` and `{title}` are filled in:
-
-```markdown
----
-title: Footer
-build: {render: never, list: never}   # don't publish it as a page of its own
----
-
-Thanks for visiting!
-
-Questions? See [About](/about/)
-Copyright {year} {title}
-```
+Write your footer in `content/footer.md`, where `{year}` and `{title}` are filled in for you ([example](content/footer.md)).
 
 To set the font for one paragraph in another language, put `{lang="ja"}` (or `zh-TW`, `ko`, …) on the line after it.
 
 ## Multilingual sites
 
-Add a `languages` block to `hugo.yaml` (see above). Each language gets its own homepage, writings, tags and RSS feed, under `/ca/` and so on.
+Uncomment `languages` in `hugo.yaml`, then put each translation next to the original:
 
-- **Translations** sit next to the original with a language suffix: `post.md` + `post.ca.md`, or `index.md` + `index.ca.md` in a page bundle, where the translation shares the bundle's images. Use `translationKey` when the file names differ.
-- **The header** shows a language dropdown. A language without a translation of the current page is dimmed and keeps you on the original.
-- **Translated pages** show "Also in: [ Catalan ]" under the title, and get `hreflang` and `og:locale:alternate` tags for search engines and link previews.
-- **Missing pages** under a language prefix (e.g. `/ca/writings/old-post/`) redirect to the same page in the default language when it exists; otherwise the 404 page shows.
-- **Menus** are set per language, under `languages.<lang>.menus`.
-- **The footer** is translated in `content/footer.<lang>.md`. A language without one uses the default language's footer. The separator and badges are shared.
+| | English | Japanese |
+| --- | --- | --- |
+| Post | `post.md` | `post.ja.md` |
+| Post in its own folder | `index.md` | `index.ja.md` |
+| Footer | `footer.md` | `footer.ja.md` |
+| Theme labels | [`i18n/en.toml`](i18n/en.toml) | `i18n/ja.toml` |
 
-### Translating the interface
-
-The theme's labels ("Created on:", "Filter writings by tags:", "Also in:", …) are in [`i18n/en.toml`](i18n/en.toml). To translate them, copy it to `i18n/<lang>.toml` in your site (e.g. `i18n/zh.toml`) and change the `other = "…"` values. Missing keys fall back to English.
+Set each navbar under `languages.<lang>.menus`. Untranslated posts and footers fall back to the default language, and theme labels to English.
 
 ## Licence
 
