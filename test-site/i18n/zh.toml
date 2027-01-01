@@ -53,14 +53,8 @@ other = "复制"
 [code_copy_done]
 other = "已复制！"
 
-[copyright_label]
-other = "版权与许可"
-
-[copyright_author]
+[license_author]
 other = "作者"
 
-[copyright_published]
-other = "发布于"
-
-[copyright_license]
+[license]
 other = "许可"

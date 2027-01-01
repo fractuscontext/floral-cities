@@ -27,10 +27,7 @@
 	{{ .Content }}
 </section>
 
-{{- /* Licence card on blog posts only (not About etc.) */ -}}
-{{- if and (in site.MainSections .Section) (ne .Params.copyright false) }}
-	{{ partial "copyright.html" . }}
-{{- end }}
+{{ partial "license.html" . }}
 
 {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) -}}
 

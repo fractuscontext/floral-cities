@@ -53,14 +53,8 @@ other = "コピー"
 [code_copy_done]
 other = "コピーしました！"
 
-[copyright_label]
-other = "著作権とライセンス"
-
-[copyright_author]
+[license_author]
 other = "著者"
 
-[copyright_published]
-other = "公開日"
-
-[copyright_license]
+[license]
 other = "ライセンス"

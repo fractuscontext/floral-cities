@@ -3,8 +3,8 @@ title: 'Comprehensive Test'
 date: 2026-07-30T11:00:00-07:00
 description: "This is a comprehension text document."
 draft: false
-license: "MIT-0"
 tags: ['red','green','blue']
+spdx-license-identifier: MIT-0
 ---
 
 This post exercises everything the theme renders: text, links, lists, quotes, images, code, math, diagrams and tables. It has no `description` on purpose, so the link-preview text comes from this paragraph.

@@ -7,9 +7,7 @@ tags: ['小説', '夏目漱石']
 author:
   name: "夏目漱石"
   url: "https://www.aozora.gr.jp/cards/000148/card789.html"
-license:
-  name: "パブリックドメイン"
-  url: "https://creativecommons.org/publicdomain/mark/1.0/"
+spdx-license-identifier: CC-PDM-1.0
 ---
 
 <!-- markdownlint-disable MD033 -->

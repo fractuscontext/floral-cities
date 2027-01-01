@@ -5,9 +5,7 @@ date: 2026-11-26T21:00:00+09:30
 draft: false
 tags: ['fiction', 'natsume soseki']
 author: "Natsume Sōseki (English translation for this demo site)"
-license:
-  name: "Original: public domain; translation: CC0-1.0"
-  url: "https://creativecommons.org/publicdomain/zero/1.0/"
+spdx-license-identifier: CC0-1.0
 ---
 
 ## I

@@ -5,9 +5,7 @@ date: 2026-11-25T21:00:00+09:30
 draft: false
 tags: ['fiction', 'lu xun']
 author: "Lu Xun (English translation for this demo site)"
-license:
-  name: "Original: public domain; translation: CC0-1.0"
-  url: "https://creativecommons.org/publicdomain/zero/1.0/"
+spdx-license-identifier: CC0-1.0
 ---
 
 The taverns in Luzhen are laid out differently from those anywhere else. Each has a big L-shaped counter facing the street, with hot water kept ready behind it so that wine can be warmed at any moment. When the labourers finished work at noon or in the evening, they would often spend four copper coins on a bowl of wine (that was over twenty years ago; a bowl now costs ten), and drink it warm, standing outside the counter for a rest. For one coin more they could get a dish of salted bamboo shoots or aniseed beans to go with it, and for a dozen or so they could have a meat dish. But most of these customers were short-coat folk, and few of them could afford that. Only the men in long gowns strolled into the room next to the shop, ordered wine and dishes, and sat drinking at their leisure.

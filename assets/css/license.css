@@ -3,8 +3,8 @@ SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
 SPDX-License-Identifier: MIT
 **/
 
-/* Licence card after a post (layouts/_partials/copyright.html) */
-.copyright-block {
+/* Licence card after a post (layouts/_partials/license.html) */
+.license-card {
     position: relative;
     overflow: hidden;
     margin: var(--spacing-xl) 0 var(--spacing-block);
@@ -15,7 +15,7 @@ SPDX-License-Identifier: MIT
 }
 
 /* Big faded flower in the corner, like a watermark */
-.copyright-block::after {
+.license-card::after {
     content: "❀";
     position: absolute;
     right: var(--spacing-block);
@@ -29,41 +29,41 @@ SPDX-License-Identifier: MIT
 }
 
 /* Keep the text above the watermark */
-.copyright-block > * {
+.license-card > * {
     position: relative;
     z-index: 1;
 }
 
-.copyright-title {
+.license-title {
     margin: 0;
     font-weight: 700;
     color: var(--color-heading-dark);
 }
 
-.copyright-url {
+.license-url {
     font-size: var(--font-size-sm);
     overflow-wrap: anywhere;
 }
 
-.copyright-meta {
+.license-meta {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-xs) var(--spacing-lg);
     margin: var(--spacing-sm) 0 0;
 }
 
-/* Author on its own line; published and licence share the next one */
-.copyright-author {
+/* Author on its own line */
+.license-author {
     flex-basis: 100%;
 }
 
-.copyright-meta dt {
+.license-meta dt {
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
     color: var(--color-meta);
 }
 
-.copyright-meta dd {
+.license-meta dd {
     margin: 0;
     white-space: nowrap;
 }

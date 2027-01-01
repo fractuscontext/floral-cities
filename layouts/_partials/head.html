@@ -15,9 +15,8 @@ language by weight (normally defaultContentLanguage). -->
 	{{- end }}
 {{- end }}
 
-<!-- Hugo Built-in SEO & Social Meta Tags -->
+<!-- Link previews -->
 {{ partial "head/opengraph.html" . }}
-{{ partial "head/twitter-cards.html" . }}
 
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}
@@ -33,7 +32,9 @@ language by weight (normally defaultContentLanguage). -->
 
 <!-- Check if the passthrough hook found math -->
 {{- if .Page.Store.Get "hasMath" }}
+	{{- /* Must match the KaTeX built into Hugo, which renders the maths */ -}}
+	{{- $katex := cond (ge hugo.Version "0.166.0") "0.18.4" "0.17.0" }}
 	<link rel="stylesheet"
-		href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css"
+		href="https://cdn.jsdelivr.net/npm/katex@{{ $katex }}/dist/katex.min.css"
 		crossorigin="anonymous">
 {{- end }}

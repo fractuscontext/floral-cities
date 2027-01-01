@@ -3,16 +3,16 @@
     and the audio, video, series and Facebook tags are left out.
     */ -}}
 <meta property="og:url" content="{{ .Permalink }}">
-{{- with or site.Title site.Params.title | plainify }}
+{{- with site.Title | plainify }}
 	<meta property="og:site_name" content="{{ . }}">
 {{- end }}
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- with or .Title site.Title | plainify }}
 	<meta property="og:title" content="{{ . }}">
 {{- end }}
 {{- with partial "head/description.html" . }}
 	<meta property="og:description" content="{{ . }}">
 {{- end }}
-{{- with or .Params.locale site.Language.Locale }}
+{{- with site.Language.Locale }}
 	<meta property="og:locale" content="{{ replace . `-` `_` }}">
 {{- end }}
 {{- range .Translations }}
@@ -37,6 +37,7 @@
 	<meta property="og:type" content="website">
 {{- end }}
 {{- with partial "_funcs/get-page-images" . }}
+	<meta name="twitter:card" content="summary_large_image">
 	{{- range . | first 6 }}
 		<meta property="og:image" content="{{ .Permalink }}">
 	{{- end }}

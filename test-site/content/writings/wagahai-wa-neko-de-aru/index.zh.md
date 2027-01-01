@@ -5,9 +5,7 @@ date: 2026-11-26T21:00:00+09:30
 draft: false
 tags: ['小说', '夏目漱石']
 author: "夏目漱石（中文翻译：本演示站）"
-license:
-  name: "原文：公有领域；译文：CC0-1.0"
-  url: "https://creativecommons.org/publicdomain/zero/1.0/"
+spdx-license-identifier: CC0-1.0
 ---
 
 ## 一

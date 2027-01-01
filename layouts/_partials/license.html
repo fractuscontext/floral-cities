@@ -1,0 +1,24 @@
+{{- /*
+    Licence card shown after a post's content, if its front matter sets both:
+
+        author: "Name"                           # or {name: "Name", url: "https://…"}
+        spdx-license-identifier: CC-BY-SA-4.0    # an id from https://spdx.org/licenses/
+*/ -}}
+{{- $author := .Params.author }}
+{{- $license := index .Params "spdx-license-identifier" }}
+{{- if and $author $license }}
+	<aside class="license-card" aria-label="{{ i18n "license" }}">
+		<p class="license-title">{{ .Title }}</p>
+		<a class="license-url" href="{{ .Permalink }}">{{ .Permalink }}</a>
+		<dl class="license-meta">
+			<div class="license-author">
+				<dt>{{ i18n "license_author" }}</dt>
+				<dd>{{ if reflect.IsMap $author }}<a href="{{ $author.url }}" rel="author">{{ $author.name }}</a>{{ else }}{{ $author }}{{ end }}</dd>
+			</div>
+			<div>
+				<dt>{{ i18n "license" }}</dt>
+				<dd><a href="https://spdx.org/licenses/{{ $license }}.html" rel="license">{{ $license }}</a></dd>
+			</div>
+		</dl>
+	</aside>
+{{- end }}

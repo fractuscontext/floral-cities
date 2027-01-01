@@ -55,14 +55,8 @@ other = "copy"
 [code_copy_done]
 other = "copied!"
 
-[copyright_label]
-other = "Copyright and licence"
-
-[copyright_author]
+[license_author]
 other = "Author"
 
-[copyright_published]
-other = "Published"
-
-[copyright_license]
+[license]
 other = "Licence"
