@@ -82,8 +82,3 @@ table::-webkit-scrollbar-button:horizontal:increment {
     background-repeat: no-repeat;
     background-position: center;
 }
-
-.code-content::-webkit-scrollbar-corner,
-table::-webkit-scrollbar-corner {
-    background-color: var(--color-code-header-bg);
-}

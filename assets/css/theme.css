@@ -13,9 +13,10 @@ SPDX-License-Identifier: MIT
        (~28px at 390px, ~54px at 768px). The left margin below follows it. */
     --eyelet-width: clamp(28px, 7vw, 87px);
     /* Clear the strip, plus a gap that shrinks to nothing on narrow screens
-       (0 up to ~800px wide, ~32px at 1440px, capped at 64px).
+       (0 up to 800px wide, ~76px on a landscape iPad, capped at 144px from 1520px),
+       so the text isn't stuck to the left on tablets and small laptops.
        The content's own side padding keeps text off the lace. */
-    --layout-margin-left: calc(var(--eyelet-width) + clamp(0px, 5vw - 2.5rem, 4rem));
+    --layout-margin-left: calc(var(--eyelet-width) + clamp(0px, 20vw - 10rem, 9rem));
     /* Side padding: 5% on wide screens, down to ~12px on phones */
     --layout-padding: 20px clamp(0.5rem, 6vw - 0.75rem, 5%);
     --layout-max-width: 80ch;
@@ -108,13 +109,6 @@ SPDX-License-Identifier: MIT
     --scrollbar-arrow-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M4 5 L8 11 L12 5 Z" fill="%23333333"/></svg>');
 }
 
-/* Aspect-ratio layout override */
-@media (aspect-ratio: 3/2) {
-    :root {
-        --layout-margin-left: 20%;
-    }
-}
-
 /* Pink text selection instead of the browser's default blue.
    Body text on border-light passes WCAG AA in both modes
    (about 6.4:1 light, 4.9:1 dark), and light-dark() follows the toggle. */
@@ -205,7 +199,6 @@ SPDX-License-Identifier: MIT
     padding: 0.05em 0.3em;
     margin: 0 -0.3em;
     border-radius: var(--radius-sm);
-    transition: background-color 0.15s ease;
 }
 
 .theme-toggle-label:hover,

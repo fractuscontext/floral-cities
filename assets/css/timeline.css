@@ -150,7 +150,6 @@ SPDX-License-Identifier: MIT
     min-height: var(--tl-row-h);
     border-radius: var(--radius-md);
     color: var(--color-accent);
-    transition: background-color 0.15s ease;
 }
 
 .timeline-post-link,
@@ -171,7 +170,6 @@ SPDX-License-Identifier: MIT
 /* Tap feedback */
 .timeline-post-link:active {
     background-color: var(--color-accent-wash);
-    filter: brightness(0.97);
 }
 
 /* Date */
@@ -182,7 +180,6 @@ SPDX-License-Identifier: MIT
     color: var(--color-meta);
     text-align: right;
     white-space: nowrap;
-    transition: color 0.15s ease;
 }
 
 .timeline-post-link:is(:hover, :focus-visible) .timeline-post-date {
@@ -196,7 +193,6 @@ SPDX-License-Identifier: MIT
     border-radius: 2px;
     background-color: var(--color-meta);
     box-shadow: 0 0 0 4px var(--color-bg);
-    transition: height 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Hover: dot grows into a vertical bar | */
@@ -213,11 +209,6 @@ SPDX-License-Identifier: MIT
     gap: 0.15rem;
     min-width: 0;
     padding: 0.45rem var(--spacing-md) 0.45rem 0;
-    transition: transform 0.2s ease;
-}
-
-.timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
-    transform: translateX(0.25rem);
 }
 
 .timeline-post-title {
@@ -234,7 +225,6 @@ SPDX-License-Identifier: MIT
     text-decoration-color: var(--color-border-light);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.2em;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .timeline-post-link:is(:hover, :focus-visible) .timeline-post-title {
@@ -268,12 +258,22 @@ SPDX-License-Identifier: MIT
     color: var(--color-meta);
     opacity: 0.7;
     white-space: nowrap;
-    transition: color 0.15s ease, opacity 0.15s ease;
 }
 
 .timeline-post-link:is(:hover, :focus-visible) .timeline-post-tags {
     color: var(--color-accent-hover);
     opacity: 1;
+}
+
+/* One short fade for everything in a row that changes on hover */
+@media (prefers-reduced-motion: no-preference) {
+    .timeline-post-link,
+    .timeline-post-node::after,
+    .timeline-post-date,
+    .timeline-post-title,
+    .timeline-post-tags {
+        transition: 0.15s ease;
+    }
 }
 
 /* Narrow and portrait (9:16-ish) screens */
@@ -318,22 +318,5 @@ SPDX-License-Identifier: MIT
     /* Hide the TLDR to keep rows compact */
     .timeline-post-desc {
         display: none;
-    }
-
-    /* No sideways nudge on touch screens, where it only shifts wrapped text */
-    .timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .timeline-post-link,
-    .timeline-post-link *,
-    .timeline-post-node::after {
-        transition: none !important;
-    }
-
-    .timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
-        transform: none;
     }
 }

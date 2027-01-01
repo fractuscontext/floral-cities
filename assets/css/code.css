@@ -70,7 +70,9 @@ SPDX-License-Identifier: MIT
 }
 
 .code-content pre {
+    box-sizing: border-box;
     margin: 0 !important;
+    padding: 5px !important;
     border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
     white-space: pre;
 }
@@ -118,10 +120,4 @@ SPDX-License-Identifier: MIT
     background-color: var(--color-code-header-bg);
     border: 1px dotted var(--color-border-light);
     overflow-wrap: anywhere;
-}
-
-/* Inner padding for Code blocks */
-.code-content pre {
-    padding: 5px !important;
-    box-sizing: border-box;
 }

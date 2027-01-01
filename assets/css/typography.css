@@ -34,10 +34,10 @@ li {
     margin-bottom: var(--spacing-xs);
 }
 
-/* Bullet lists use a terminal-style "> " marker in the accent colour.
+/* Bullet lists use a small Win95-style square in the accent colour.
    Component lists (nav, tags, timeline, homepage) turn markers off themselves. */
 ul {
-    list-style-type: "> ";
+    list-style-type: square;
 }
 
 ul > li::marker {

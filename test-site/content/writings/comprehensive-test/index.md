@@ -148,7 +148,7 @@ print(" ".join(слова))  # Я пришёл дать эту песню
 - Long wrapping internal link: [this internal link has enough words in it that it should wrap onto a second line on narrow screens](/tags/)
 
 ## Lists
-
+### Mixed
 1. Four legs good, two legs bad
 2. All animals are equal
    - But some animals are more equal than others
@@ -156,6 +156,7 @@ print(" ".join(слова))  # Я пришёл дать эту песню
      1. (except the Pigs)
 3. Last ordered item
 
+### Just Unordered
 - [x] Task done
 - [ ] Task not done
 

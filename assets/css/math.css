@@ -3,14 +3,10 @@ SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
 SPDX-License-Identifier: MIT
 **/
 
-/* Inner padding for Math blocks */
-.math-scroll-wrapper {
-    padding: 5px !important;
-    box-sizing: border-box;
-}
-
 /* Math Overflow Container */
 .math-scroll-wrapper {
+    box-sizing: border-box;
+    padding: 5px !important;
     display: block !important;
     max-width: 100% !important;
     overflow-x: auto !important;

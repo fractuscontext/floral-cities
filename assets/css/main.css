@@ -15,7 +15,6 @@ SPDX-License-Identifier: MIT
 @import "copyright.css";
 @import "timeline.css";
 @import "tags.css";
-@import "friends.css";
 @import "media.css";
 @import "code.css";
 @import "syntax-light.css";
@@ -41,28 +40,18 @@ a {
     text-decoration: underline dotted 2px;
     text-underline-offset: 4px;
     text-decoration-skip-ink: none; /* Prevents Safari from chewing up dots */
-    transition:
-        color 0.2s ease,
-        text-decoration-color 0.2s ease,
-        text-underline-offset 0.2s ease;
 }
 
 a:visited {
     color: var(--color-accent);
 }
 
-/* Hover: colour fades in and the underline rises towards the text */
+/* Hover: accent-hover colour, with a solid underline closer to the text */
 a:is(:hover, :focus-visible) {
     color: var(--color-accent-hover);
     text-decoration: underline solid 2px; /* Restate full declaration to force WebKit repaint */
     text-underline-offset: 2px;
     cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    a {
-        transition: none;
-    }
 }
 
 /* External links get a small ↗ icon after the text: an SVG used as a mask over

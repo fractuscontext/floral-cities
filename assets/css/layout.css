@@ -62,14 +62,9 @@ body {
     padding-left: 0;
 }
 
-
-/* Crossfade between pages instead of a hard white flash */
-@view-transition {
-    navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
+/* Crossfade between pages instead of a hard flash */
+@media (prefers-reduced-motion: no-preference) {
     @view-transition {
-        navigation: none;
+        navigation: auto;
     }
 }

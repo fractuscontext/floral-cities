@@ -12,8 +12,6 @@ table {
     border-collapse: collapse;
     margin: var(--spacing-block) 0;
     padding-bottom: 4px;
-    /* Prevents scrollbars from touching the bottom border */
-    -webkit-overflow-scrolling: touch;
 }
 
 th,
