@@ -53,6 +53,15 @@ other = "复制"
 [code_copy_done]
 other = "已复制！"
 
+[license_properties]
+other = "{{ .Title }} - 属性"
+
+[license_modified]
+other = "修改时间"
+
+[license_location]
+other = "位置"
+
 [license_author]
 other = "作者"
 

@@ -55,6 +55,15 @@ other = "copy"
 [code_copy_done]
 other = "copied!"
 
+[license_properties]
+other = "{{ .Title }} - Properties"
+
+[license_modified]
+other = "Modified"
+
+[license_location]
+other = "Location"
+
 [license_author]
 other = "Author"
 

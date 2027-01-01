@@ -53,6 +53,15 @@ other = "コピー"
 [code_copy_done]
 other = "コピーしました！"
 
+[license_properties]
+other = "{{ .Title }}のプロパティ"
+
+[license_modified]
+other = "更新日時"
+
+[license_location]
+other = "場所"
+
 [license_author]
 other = "著者"
 

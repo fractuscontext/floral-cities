@@ -78,7 +78,7 @@ SPDX-License-Identifier: MIT
        color-scheme, switched by the dark mode rules below. */
     color-scheme: light;
     --color-bg: light-dark(#faf8f5, #1e1e1e);
-    --color-text: light-dark(#333333, #c8c3bc);
+    --color-text: light-dark(#333333, #e8e8e8);
     --color-accent: light-dark(#cc6699, #e680b3);
     --color-accent-hover: light-dark(#a54b77, #ffb3d9);
     --color-accent-wash: light-dark(rgba(204, 102, 153, 0.12), rgba(230, 128, 179, 0.14));
@@ -111,7 +111,7 @@ SPDX-License-Identifier: MIT
 
 /* Pink text selection instead of the browser's default blue.
    Body text on border-light passes WCAG AA in both modes
-   (about 6.4:1 light, 4.9:1 dark), and light-dark() follows the toggle. */
+   (about 6.4:1 light, 6.8:1 dark), and light-dark() follows the toggle. */
 ::selection {
     background-color: var(--color-border-light);
     color: var(--color-text);
