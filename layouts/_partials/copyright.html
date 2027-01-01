@@ -23,10 +23,10 @@
 {{- $authorName := "" }}
 {{- $authorURL := "" }}
 {{- if reflect.IsMap $author }}
-    {{- $authorName = $author.name }}
-    {{- $authorURL = $author.url }}
+	{{- $authorName = $author.name }}
+	{{- $authorURL = $author.url }}
 {{- else }}
-    {{- $authorName = $author }}
+	{{- $authorName = $author }}
 {{- end }}
 
 {{- /* Licence: string or {name, url} */ -}}
@@ -34,57 +34,59 @@
 {{- $licenseName := "" }}
 {{- $licenseURL := "" }}
 {{- if reflect.IsMap $license }}
-    {{- $licenseName = $license.name }}
-    {{- $licenseURL = $license.url }}
+	{{- $licenseName = $license.name }}
+	{{- $licenseURL = $license.url }}
 {{- else }}
-    {{- $licenseName = $license }}
+	{{- $licenseName = $license }}
 {{- end }}
 {{- if and $licenseName (not $licenseURL) }}
-    {{- $id := "" }}
-    {{- $cc := findRESubmatch `(?i)^\s*CC[\s-]+(BY(?:-NC)?(?:-ND|-SA)?)(?:[\s-]+(\d\.\d))?\s*$` $licenseName 1 }}
-    {{- if $cc }}
-        {{- $m := index $cc 0 }}
-        {{- $id = printf "CC-%s-%s" (upper (index $m 1)) ((index $m 2) | default "4.0") }}
-    {{- else if findRE `(?i)^\s*CC0(?:[\s-]+1\.0)?\s*$` $licenseName }}
-        {{- $id = "CC0-1.0" }}
-    {{- else if findRE `^[A-Za-z0-9.+-]+$` $licenseName }}
-        {{- /* Looks like an SPDX id already */ -}}
-        {{- $id = $licenseName }}
-    {{- end }}
-    {{- with $id }}
-        {{- /* Show the SPDX id itself, as in a REUSE header (SPDX-License-Identifier) */ -}}
-        {{- $licenseName = . }}
-        {{- $licenseURL = printf "https://spdx.org/licenses/%s.html" . }}
-    {{- end }}
+	{{- $id := "" }}
+	{{- $cc := findRESubmatch `(?i)^\s*CC[\s-]+(BY(?:-NC)?(?:-ND|-SA)?)(?:[\s-]+(\d\.\d))?\s*$` $licenseName 1 }}
+	{{- if $cc }}
+		{{- $m := index $cc 0 }}
+		{{- $id = printf "CC-%s-%s" (upper (index $m 1)) ((index $m 2) | default "4.0") }}
+	{{- else if findRE `(?i)^\s*CC0(?:[\s-]+1\.0)?\s*$` $licenseName }}
+		{{- $id = "CC0-1.0" }}
+	{{- else if findRE `^[A-Za-z0-9.+-]+$` $licenseName }}
+		{{- /* Looks like an SPDX id already */ -}}
+		{{- $id = $licenseName }}
+	{{- end }}
+	{{- with $id }}
+		{{- /* Show the SPDX id itself, as in a REUSE header (SPDX-License-Identifier) */ -}}
+		{{- $licenseName = . }}
+		{{- $licenseURL = printf "https://spdx.org/licenses/%s.html" . }}
+	{{- end }}
 {{- end }}
 
 <aside class="copyright-block" aria-label="{{ i18n "copyright_label" }}">
-    <p class="copyright-title">{{ .Title }}</p>
-    <a class="copyright-url" href="{{ .Permalink }}">{{ .Permalink }}</a>
-    <dl class="copyright-meta">
-        {{- with $authorName }}
-            <div class="copyright-author">
-                <dt>{{ i18n "copyright_author" }}</dt>
-                <dd>
-                    {{- with $authorURL }}<a href="{{ . }}" rel="author">{{ $authorName }}</a>
-                    {{- else }}{{ $authorName }}{{ end -}}
-                </dd>
-            </div>
-        {{- end }}
-        {{- if not (or .Params.hideDate .Date.IsZero) }}
-            <div>
-                <dt>{{ i18n "copyright_published" }}</dt>
-                <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
-            </div>
-        {{- end }}
-        {{- with $licenseName }}
-            <div>
-                <dt>{{ i18n "copyright_license" }}</dt>
-                <dd>
-                    {{- with $licenseURL }}<a href="{{ . }}" rel="license">{{ $licenseName }}</a>
-                    {{- else }}{{ $licenseName }}{{ end -}}
-                </dd>
-            </div>
-        {{- end }}
-    </dl>
+	<p class="copyright-title">{{ .Title }}</p>
+	<a class="copyright-url" href="{{ .Permalink }}">{{ .Permalink }}</a>
+	<dl class="copyright-meta">
+		{{- with $authorName }}
+			<div class="copyright-author">
+				<dt>{{ i18n "copyright_author" }}</dt>
+				<dd>
+					{{- with $authorURL }}<a href="{{ . }}" rel="author">{{ $authorName }}</a>
+					{{- else }}{{ $authorName }}
+					{{ end -}}
+				</dd>
+			</div>
+		{{- end }}
+		{{- if not (or .Params.hideDate .Date.IsZero) }}
+			<div>
+				<dt>{{ i18n "copyright_published" }}</dt>
+				<dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
+			</div>
+		{{- end }}
+		{{- with $licenseName }}
+			<div>
+				<dt>{{ i18n "copyright_license" }}</dt>
+				<dd>
+					{{- with $licenseURL }}<a href="{{ . }}" rel="license">{{ $licenseName }}</a>
+					{{- else }}{{ $licenseName }}
+					{{ end -}}
+				</dd>
+			</div>
+		{{- end }}
+	</dl>
 </aside>

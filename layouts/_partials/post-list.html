@@ -1,99 +1,99 @@
 {{- $paginator := .Paginate .Pages.ByDate.Reverse }}
 
 <div class="timeline-container">
-    {{- range $paginator.Pages.GroupByDate "2006" }}
-        <div class="timeline-year-group">
-            <!-- Year Header: plural-aware count -->
-            <div class="timeline-year-header">
-                <span class="timeline-year">{{ .Key }}</span>
-                <span class="timeline-year-node" aria-hidden="true"></span>
-                <span class="timeline-year-count">{{ i18n "articles_count" (dict "Count" (len .Pages)) }}</span>
-            </div>
+	{{- range $paginator.Pages.GroupByDate "2006" }}
+		<div class="timeline-year-group">
+			<!-- Year Header: plural-aware count -->
+			<div class="timeline-year-header">
+				<span class="timeline-year">{{ .Key }}</span>
+				<span class="timeline-year-node" aria-hidden="true"></span>
+				<span class="timeline-year-count">{{ i18n "articles_count" (dict "Count" (len .Pages)) }}</span>
+			</div>
 
-            <!-- Group by Month inside this Year -->
-            {{- range .Pages.GroupByDate "01" }}
-                <div class="timeline-month-group">
-                    <!-- Month Split / Sub-header -->
-                    <div class="timeline-month-header">
-                        <time class="timeline-month" datetime='{{ (index .Pages 0).Date.Format "2006-01" }}'>
-                            {{- (index .Pages 0).Date.Format "Jan" -}}
-                        </time>
-                        <span class="timeline-month-node" aria-hidden="true"></span>
-                        <span class="timeline-month-line" aria-hidden="true"></span>
-                    </div>
+			<!-- Group by Month inside this Year -->
+			{{- range .Pages.GroupByDate "01" }}
+				<div class="timeline-month-group">
+					<!-- Month Split / Sub-header -->
+					<div class="timeline-month-header">
+						<time class="timeline-month" datetime='{{ (index .Pages 0).Date.Format "2006-01" }}'>
+							{{- (index .Pages 0).Date.Format "Jan" -}}
+						</time>
+						<span class="timeline-month-node" aria-hidden="true"></span>
+						<span class="timeline-month-line" aria-hidden="true"></span>
+					</div>
 
-                    <!-- Posts in this Month -->
-                    <ul class="timeline-post-list">
-                        {{- range .Pages }}
-                        <li class="timeline-post-item">
-                            <a href="{{ .RelPermalink }}" class="timeline-post-link">
-                                <!-- Date MM-DD -->
-                                <time class="timeline-post-date" datetime='{{ .Date | time.Format "2006-01-02" }}'>
-                                    {{- .Date | time.Format "01-02" -}}
-                                </time>
+					<!-- Posts in this Month -->
+					<ul class="timeline-post-list">
+						{{- range .Pages }}
+							<li class="timeline-post-item">
+								<a href="{{ .RelPermalink }}" class="timeline-post-link">
+									<!-- Date MM-DD -->
+									<time class="timeline-post-date" datetime='{{ .Date | time.Format "2006-01-02" }}'>
+										{{- .Date | time.Format "01-02" -}}
+									</time>
 
-                                <!-- Node placeholder centered over timeline -->
-                                <span class="timeline-post-node" aria-hidden="true"></span>
+									<!-- Node placeholder centered over timeline -->
+									<span class="timeline-post-node" aria-hidden="true"></span>
 
-                                <!-- Title & Description container -->
-                                <div class="timeline-post-content">
-                                    <span class="timeline-post-title">{{ .LinkTitle }}</span>
-                                    {{- with .Description }}
-                                    <span class="timeline-post-desc">{{ . }}</span>
-                                    {{- end }}
-                                </div>
+									<!-- Title & Description container -->
+									<div class="timeline-post-content">
+										<span class="timeline-post-title">{{ .LinkTitle }}</span>
+										{{- with .Description }}
+											<span class="timeline-post-desc">{{ . }}</span>
+										{{- end }}
+									</div>
 
-                                <!-- Tags -->
-                                {{- with .Params.tags }}
-                                <span class="timeline-post-tags">
-                                    {{- range . }}
-                                    <span class="timeline-tag">#{{ . }}</span>
-                                    {{- end }}
-                                </span>
-                                {{- end }}
-                            </a>
-                        </li>
-                        {{- end }}
-                    </ul>
-                </div>
-            {{- end }}
-        </div>
-    {{- end }}
+									<!-- Tags -->
+									{{- with .Params.tags }}
+										<span class="timeline-post-tags">
+											{{- range . }}
+												<span class="timeline-tag">#{{ . }}</span>
+											{{- end }}
+										</span>
+									{{- end }}
+								</a>
+							</li>
+						{{- end }}
+					</ul>
+				</div>
+			{{- end }}
+		</div>
+	{{- end }}
 </div>
 
 {{- if gt $paginator.TotalPages 1 }}
-    <nav class="pagination">
-        {{- if $paginator.HasPrev }}
-            <a href="{{ $paginator.Prev.URL }}">{{ i18n "pagination_prev" }}</a>
-        {{- else }}
-            <span class="pagination-disabled">{{ i18n "pagination_prev" }}</span>
-        {{- end }}
+	<nav class="pagination">
+		{{- if $paginator.HasPrev }}
+			<a href="{{ $paginator.Prev.URL }}">{{ i18n "pagination_prev" }}</a>
+		{{- else }}
+			<span class="pagination-disabled">{{ i18n "pagination_prev" }}</span>
+		{{- end }}
 
-        {{- $.Scratch.Set "dotsRendered" false }}
-        {{- range $paginator.Pagers }}
-            {{- $is_first := eq .PageNumber 1 }}
-            {{- $is_last := eq .PageNumber $paginator.TotalPages }}
-            {{- $is_nearby := and (ge .PageNumber (sub $paginator.PageNumber 2)) (le .PageNumber (add $paginator.PageNumber 2)) }}
+		{{- $.Scratch.Set "dotsRendered" false }}
+		{{- range $paginator.Pagers }}
+			{{- $is_first := eq .PageNumber 1 }}
+			{{- $is_last := eq .PageNumber $paginator.TotalPages }}
+			{{- $is_nearby := and (ge .PageNumber (sub $paginator.PageNumber 2)) (le .PageNumber (add $paginator.PageNumber 2)) }}
 
-            {{- if or $is_first $is_last $is_nearby }}
-                {{- $.Scratch.Set "dotsRendered" false }}
-                {{- if eq . $paginator }}
-                    [ <span class="pagination-current">{{ .PageNumber }}</span> ]
-                {{- else }}
-                    [ <a href="{{ .URL }}" class="pagination-page">{{ .PageNumber }}</a> ]
-                {{- end }}
-            {{- else }}
-                {{- if not ($.Scratch.Get "dotsRendered") }}
-                    <span class="pagination-dots">...</span>
-                    {{- $.Scratch.Set "dotsRendered" true }}
-                {{- end }}
-            {{- end }}
-        {{- end }}
+			{{- if or $is_first $is_last $is_nearby }}
+				{{- $.Scratch.Set "dotsRendered" false }}
+				{{- if eq . $paginator }}
+					[ <span class="pagination-current">{{ .PageNumber }}</span> ]
+				{{- else }}
+					[ <a href="{{ .URL }}" class="pagination-page">{{ .PageNumber }}</a> ]
+				{{- end }}
+			{{- else }}
+				{{- if not ($.Scratch.Get "dotsRendered") }}
+					<span class="pagination-dots">...</span>
+					{{- $.Scratch.Set "dotsRendered" true }}
+				{{- end }}
+			{{- end }}
+		{{- end }}
 
-        {{- if $paginator.HasNext }}
-            <a href="{{ $paginator.Next.URL }}">{{ i18n "pagination_next" }}</a>
-        {{- else }}
-            <span class="pagination-disabled">{{ i18n "pagination_next" }}</span>
-        {{- end }}
-    </nav>
+		{{- if $paginator.HasNext }}
+			<a href="{{ $paginator.Next.URL }}">{{ i18n "pagination_next" }}</a>
+		{{- else }}
+			<span class="pagination-disabled">{{ i18n "pagination_next" }}</span>
+		{{- end }}
+	</nav>
 {{- end }}

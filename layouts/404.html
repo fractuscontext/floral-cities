@@ -1,28 +1,28 @@
 {{ define "main" }}
 
-    <div class="centered-block error-page-wrapper">
-        <div class="post-content error-box">
-            <h1>404</h1>
-            {{- with resources.Get "images/chibiusa_404.jpg" }}
-                <img src="{{ .RelPermalink }}" alt="404">
-            {{- end }}
-            <p class="error-msg">Page not found / 页面未找到 / ページが見つかりません</p>
-            <p>
-                <a href="{{ site.Home.RelPermalink }}">« Click here to teleport back to the Homepage »</a>
-            </p>
-        </div>
-    </div>
+<div class="centered-block error-page-wrapper">
+	<div class="post-content error-box">
+		<h1>404</h1>
+		{{- with resources.Get "images/chibiusa_404.jpg" }}
+			<img src="{{ .RelPermalink }}" alt="404">
+		{{- end }}
+		<p class="error-msg">Page not found / 页面未找到 / ページが見つかりません</p>
+		<p>
+			<a href="{{ site.Home.RelPermalink }}">« Click here to teleport back to the Homepage »</a>
+		</p>
+	</div>
+</div>
 
-    {{- /* Multilingual: a missing /zh/… page falls back to the same page in the
+{{- /* Multilingual: a missing /zh/… page falls back to the same page in the
            default language, if it exists */ -}}
-    {{- if gt (len hugo.Sites) 1 }}
-        {{- $default := hugo.Sites.Default.Home.RelPermalink }}
-        {{- $prefixes := slice }}
-        {{- range hugo.Sites }}
-            {{- if ne .Home.RelPermalink $default }}
-                {{- $prefixes = $prefixes | append .Home.RelPermalink }}
-            {{- end }}
-        {{- end }}
+{{- if gt (len hugo.Sites) 1 }}
+	{{- $default := hugo.Sites.Default.Home.RelPermalink }}
+	{{- $prefixes := slice }}
+	{{- range hugo.Sites }}
+		{{- if ne .Home.RelPermalink $default }}
+			{{- $prefixes = $prefixes | append .Home.RelPermalink }}
+		{{- end }}
+	{{- end }}
         <script>
             (async () => {
                 const prefix = {{ $prefixes }}.find((p) => location.pathname.startsWith(p));
@@ -34,5 +34,5 @@
                 } catch {}
             })();
         </script>
-    {{- end }}
+{{- end }}
 {{ end }}

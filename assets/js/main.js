@@ -17,7 +17,7 @@ const actions = {
             // With table-style line numbers the last <code> holds the source
             const codes = block.querySelectorAll(".code-content code");
             const code = codes[codes.length - 1].cloneNode(true);
-            code.querySelectorAll(".ln").forEach((n) => n.remove()); // inline line numbers
+            for (const n of code.querySelectorAll(".ln")) n.remove(); // inline line numbers
             return navigator.clipboard.writeText(code.textContent);
         },
     },

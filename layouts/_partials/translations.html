@@ -3,16 +3,16 @@
     Renders nothing on single-language sites or untranslated pages.
 */ -}}
 {{- with .Translations }}
-    <nav class="translations" aria-label="{{ i18n "translations_label" }}">
-        <span>{{ i18n "translations_label" }}</span>
-        <ul>
-            {{- range . }}
-                <li>
-                    <a href="{{ .RelPermalink }}"
-                       hreflang="{{ .Language.Locale }}"
-                       lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
-                </li>
-            {{- end }}
-        </ul>
-    </nav>
+	<nav class="translations" aria-label="{{ i18n "translations_label" }}">
+		<span>{{ i18n "translations_label" }}</span>
+		<ul>
+			{{- range . }}
+				<li>
+					<a href="{{ .RelPermalink }}"
+						hreflang="{{ .Language.Locale }}"
+						lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+				</li>
+			{{- end }}
+		</ul>
+	</nav>
 {{- end }}

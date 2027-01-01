@@ -5,14 +5,14 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
 
 <!-- Translations of this page, for search engines. x-default is the first
-     language by weight (normally defaultContentLanguage). -->
+language by weight (normally defaultContentLanguage). -->
 {{- if .IsTranslated }}
-    {{- range .AllTranslations }}
-<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
-    {{- end }}
-    {{- with index .AllTranslations 0 }}
-<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
-    {{- end }}
+	{{- range .AllTranslations }}
+		<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+	{{- end }}
+	{{- with index .AllTranslations 0 }}
+		<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+	{{- end }}
 {{- end }}
 
 <!-- Hugo Built-in SEO & Social Meta Tags -->
@@ -23,7 +23,7 @@
 {{ partialCached "head/js.html" . }}
 
 <!-- Sync header glyph animation to the clock so it continues across page loads.
-     210s = LCM of the 30s drift and 14s fade cycles (15s/7s alternate) in header-glyphs.css (.header-glyphs span) -->
+210s = LCM of the 30s drift and 14s fade cycles (15s/7s alternate) in header-glyphs.css (.header-glyphs span) -->
 <script>
     document.documentElement.style.setProperty("--glyph-t", (Date.now() / 1000 % 210).toFixed(2) + "s");
 </script>
@@ -33,7 +33,7 @@
 
 <!-- Check if the passthrough hook found math, or if it's a list page -->
 {{- if or (.Page.Store.Get "hasMath") (not .IsPage) }}
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css"
-          crossorigin="anonymous">
+	<link rel="stylesheet"
+		href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css"
+		crossorigin="anonymous">
 {{- end }}

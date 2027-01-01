@@ -9,14 +9,14 @@
 {{- $page := .page }}
 {{- $menuID := .menuID }}
 {{- with index site.Menus $menuID }}
-    <nav>
-        <ul>
-            {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
-            {{- partial "language-menu.html" $page }}
-            {{- /* Dark Mode Toggle (CSS-only; the script just remembers it for the session) */ -}}
-                <li class="theme-toggle-wrapper">
-                    <!-- Added class back here for targeting -->
-                    <input type="checkbox" id="dark-mode-toggle" autocomplete="off" />
+	<nav>
+		<ul>
+			{{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
+			{{- partial "language-menu.html" $page }}
+			{{- /* Dark Mode Toggle (CSS-only; the script just remembers it for the session) */ -}}
+			<li class="theme-toggle-wrapper">
+				<!-- Added class back here for targeting -->
+				<input type="checkbox" id="dark-mode-toggle" autocomplete="off" />
                     <script>
                         (function (toggle) {
                             try {
@@ -29,61 +29,60 @@
                             });
                         })(document.getElementById("dark-mode-toggle"));
                     </script>
-                    <label for="dark-mode-toggle"
-                        class="theme-toggle-label"
-                        title="{{ i18n "toggle_theme" }}">
-                        <!-- Light mode: sun (icons show the current mode) -->
-                        <svg class="icon-not-toggled"
-                             xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4.5"></circle>
-                            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-                        </svg>
-                        <!-- Dark mode: sleeping yellow moon -->
-                        <svg class="icon-toggled"
-                             xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24">
-                            <!-- The filled crescent -->
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" stroke="none"></path>
-                            <!-- The Z's floating in the empty space -->
-                            <path d="M15 3h3.5l-3.5 4.5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            </path>
-                            <path d="M19 10h2.5l-2.5 3h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            </path>
-                        </svg>
-                    </label>
-                </li>
-        </ul>
-    </nav>
+				<label for="dark-mode-toggle"
+					class="theme-toggle-label"
+					title="{{ i18n "toggle_theme" }}">
+					<!-- Light mode: sun (icons show the current mode) -->
+					<svg class="icon-not-toggled"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round">
+						<circle cx="12" cy="12" r="4.5"></circle>
+						<path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+					</svg>
+					<!-- Dark mode: sleeping yellow moon -->
+					<svg class="icon-toggled"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24">
+						<!-- The filled crescent -->
+						<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" stroke="none"></path>
+						<!-- The Z's floating in the empty space -->
+						<path d="M15 3h3.5l-3.5 4.5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						</path>
+						<path d="M19 10h2.5l-2.5 3h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+						</path>
+					</svg>
+				</label>
+			</li>
+		</ul>
+	</nav>
 {{- end }}
 {{- define "_partials/inline/menu/walk.html" }}
-    {{- $page := .page }}
-    {{- range .menuEntries }}
-        {{- $attrs := dict "href" .URL }}
-        {{- if $page.IsMenuCurrent .Menu . }}
-            {{- $attrs = merge $attrs (dict "class" "active" "aria-current" "page") }}
-        {{- else if $page.HasMenuCurrent .Menu .}}
-            {{- $attrs = merge $attrs (dict "class" "ancestor" "aria-current" "true") }}
-        {{- end }}
-        {{- $name := .Name }}
-        {{- with .Identifier }}
-            {{- with T . }}
-                {{- $name = . }}
-            {{- end }}
-        {{- end }}
-        <li>
-            <a {{- range $k, $v :=$attrs }} {{- with $v }} {{- printf " %s=%q" $k $v | safeHTMLAttr }} {{- end }} {{- end -}}>{{
-            $name }}</a>
-            {{- with .Children }}
-                <ul>
-                    {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
-                </ul>
-            {{- end }}
-        </li>
-    {{- end }}
+{{- $page := .page }}
+{{- range .menuEntries }}
+	{{- $attrs := dict "href" .URL }}
+	{{- if $page.IsMenuCurrent .Menu . }}
+		{{- $attrs = merge $attrs (dict "class" "active" "aria-current" "page") }}
+	{{- else if $page.HasMenuCurrent .Menu . }}
+		{{- $attrs = merge $attrs (dict "class" "ancestor" "aria-current" "true") }}
+	{{- end }}
+	{{- $name := .Name }}
+	{{- with .Identifier }}
+		{{- with T . }}
+			{{- $name = . }}
+		{{- end }}
+	{{- end }}
+	<li>
+		<a {{- range $k, $v := $attrs }} {{- with $v }} {{- printf " %s=%q" $k $v | safeHTMLAttr }} {{- end }} {{- end -}}>{{ $name }}</a>
+		{{- with .Children }}
+			<ul>
+				{{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
+			</ul>
+		{{- end }}
+	</li>
+{{- end }}
 {{- end }}

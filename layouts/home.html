@@ -1,9 +1,9 @@
 {{ define "main" }}
-    <div class="centered-block home">
-        {{- partial "translations.html" . }}
-        {{- with .Title }}
-            <h2 class="home-title">{{ . }}</h2>
-        {{- end }}
-        <div class="home-content">{{ .Content }}</div>
-    </div>
+<div class="centered-block home">
+	{{- partial "translations.html" . }}
+	{{- with .Title }}
+		<h2 class="home-title">{{ . }}</h2>
+	{{- end }}
+	<div class="home-content">{{ .Content }}</div>
+</div>
 {{ end }}

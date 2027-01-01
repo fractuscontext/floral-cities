@@ -1,45 +1,45 @@
 {{ define "main" }}
-    <h2 class="post-title">{{ .Title }}</h2>
+<h2 class="post-title">{{ .Title }}</h2>
 
-    <!-- Meta directly under the title; hidden with `hideDate: true` or when the page has no date -->
-    {{- if not (or .Params.hideDate .Date.IsZero) }}
-        <p class="post-meta">
-            <span class="meta-block">
-                {{ i18n "created_on" }}
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-            </span>
-            <span class="meta-divider">・</span>
-            <span class="meta-block">
-                {{ i18n "updated_on" }}
-                <time datetime="{{ .Lastmod.UTC.Format "2006-01-02" }}">{{ .Lastmod.UTC | time.Format ":date_long" }}</time>
-            </span>
-        </p>
-    {{- end }}
+<!-- Meta directly under the title; hidden with `hideDate: true` or when the page has no date -->
+{{- if not (or .Params.hideDate .Date.IsZero) }}
+	<p class="post-meta">
+		<span class="meta-block">
+			{{ i18n "created_on" }}
+			<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+		</span>
+		<span class="meta-divider">・</span>
+		<span class="meta-block">
+			{{ i18n "updated_on" }}
+			<time datetime="{{ .Lastmod.UTC.Format "2006-01-02" }}">{{ .Lastmod.UTC | time.Format ":date_long" }}</time>
+		</span>
+	</p>
+{{- end }}
 
-    {{- partial "translations.html" . }}
+{{- partial "translations.html" . }}
 
-    <!-- Description sits below the dates, above the HR/Content -->
-    {{ with .Description }}
-        <p class="post-description">{{ . }}</p>
-    {{ end }}
+<!-- Description sits below the dates, above the HR/Content -->
+{{ with .Description }}
+	<p class="post-description">{{ . }}</p>
+{{ end }}
 
-    <section class="post-content">
-        {{ .Content }}
-    </section>
+<section class="post-content">
+	{{ .Content }}
+</section>
 
-    {{- /* Licence card on blog posts only (not About etc.) */ -}}
-    {{- if and (in site.MainSections .Section) (ne .Params.copyright false) }}
-        {{ partial "copyright.html" . }}
-    {{- end }}
+{{- /* Licence card on blog posts only (not About etc.) */ -}}
+{{- if and (in site.MainSections .Section) (ne .Params.copyright false) }}
+	{{ partial "copyright.html" . }}
+{{- end }}
 
-    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) -}}
+{{ partial "terms.html" (dict "taxonomy" "tags" "page" .) -}}
 
-    <!-- Back link to the parent section (e.g. posts); skipped for top-level pages like About -->
-    {{- with .Parent }}
-        {{- if not .IsHome }}
-            <p class="post-back">
-                <a href="{{ .RelPermalink }}">{{ i18n "back_to_section" (dict "Section" (.LinkTitle | lower)) }}</a>
-            </p>
-        {{- end }}
-    {{- end }}
+<!-- Back link to the parent section (e.g. posts); skipped for top-level pages like About -->
+{{- with .Parent }}
+	{{- if not .IsHome }}
+		<p class="post-back">
+			<a href="{{ .RelPermalink }}">{{ i18n "back_to_section" (dict "Section" (.LinkTitle | lower)) }}</a>
+		</p>
+	{{- end }}
+{{- end }}
 {{ end }}

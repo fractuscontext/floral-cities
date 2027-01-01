@@ -6,19 +6,20 @@
 {{- $isBlock := eq .Type "block" }}
 {{- $math := try (transform.ToMath .Inner (dict "output" "htmlAndMathml" "displayMode" $isBlock)) }}
 {{- if $math.Err }}
-    {{- errorf "Unable to render math. KaTeX error: %s: see %s." $math.Err .Position }}
+	{{- errorf "Unable to render math. KaTeX error: %s: see %s." $math.Err .Position }}
 {{- end }}
 
 {{- /* Tells head.html to load the KaTeX stylesheet on this page */ -}}
 {{- .Page.Store.Set "hasMath" true }}
 
 {{- if $isBlock }}
-    {{- partial "code-block.html" (dict
-        "label" "latex (rendered)"
-        "actions" (slice "copy")
-        "class" "math-scroll-wrapper"
-        "body" $math.Value
-    ) -}}
+	{{- partial "code-block.html" (dict
+		"label" "latex (rendered)"
+		"actions" (slice "copy")
+		"class" "math-scroll-wrapper"
+		"body" $math.Value
+	)
+	-}}
 {{- else }}
-    {{- $math.Value }}
+	{{- $math.Value }}
 {{- end -}}

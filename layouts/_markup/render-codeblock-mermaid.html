@@ -1,13 +1,14 @@
 {{- if site.Params.mermaid.enable -}}
-    {{- partial "code-block.html" (dict
-        "label" "mermaid (rendered)"
-        "actions" (slice "open")
-        "class" "mermaid-wrapper"
-        "body" (printf `<pre class="mermaid">%s</pre>` (.Inner | htmlEscape) | safeHTML)
-    ) -}}
-    {{- /* Sets a flag so Hugo knows this specific page has a diagram on it */ -}}
-    {{- .Page.Store.Set "hasMermaid" true -}}
+	{{- partial "code-block.html" (dict
+		"label" "mermaid (rendered)"
+		"actions" (slice "open")
+		"class" "mermaid-wrapper"
+		"body" (printf `<pre class="mermaid">%s</pre>` (.Inner | htmlEscape) | safeHTML)
+	)
+	-}}
+	{{- /* Sets a flag so Hugo knows this specific page has a diagram on it */ -}}
+	{{- .Page.Store.Set "hasMermaid" true -}}
 {{- else -}}
-    {{- /* Mermaid disabled: render as a regular highlighted code block */ -}}
-    {{- template "_markup/render-codeblock.html" . -}}
+	{{- /* Mermaid disabled: render as a regular highlighted code block */ -}}
+	{{- template "_markup/render-codeblock.html" . -}}
 {{- end -}}

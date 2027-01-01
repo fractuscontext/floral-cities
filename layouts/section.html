@@ -1,9 +1,9 @@
 {{ define "main" }}
-    {{- partial "translations.html" . }}
-    {{ .Content }}
-    {{ partial "post-list.html" . }}
-    {{ if in site.MainSections .Section }}
-        <hr style="margin-top: 3em;">
-        {{ partial "tags-bar.html" . }}
-    {{ end }}
+{{- partial "translations.html" . }}
+{{ .Content }}
+{{ partial "post-list.html" . }}
+{{ if in site.MainSections .Section }}
+	<hr style="margin-top: 3em;">
+	{{ partial "tags-bar.html" . }}
+{{ end }}
 {{ end }}

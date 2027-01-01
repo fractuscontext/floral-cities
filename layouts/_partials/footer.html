@@ -26,57 +26,57 @@
 {{- $cfg := site.Params.footer | default dict }}
 
 {{- with $cfg.separator }}
-    <div class="footer-separator" aria-hidden="true">
-        {{- with (resources.Get . | fingerprint) }}
-            <img src="{{ .RelPermalink }}" alt="">
-        {{- end }}
-    </div>
+	<div class="footer-separator" aria-hidden="true">
+		{{- with (resources.Get . | fingerprint) }}
+			<img src="{{ .RelPermalink }}" alt="">
+		{{- end }}
+	</div>
 {{- else }}
-    <hr>
+	<hr>
 {{- end }}
 
 <p class="footer-meta">
-    <a href="#">{{ i18n "back_to_top" | default "top" }}</a>
+	<a href="#">{{ i18n "back_to_top" | default "top" }}</a>
 </p>
 
 {{- with $cfg.text }}
-    {{- $md := replace . "{year}" (string now.Year) }}
-    {{- $md = replace $md "{title}" site.Title }}
-    {{- /* Two trailing spaces make each line break a hard <br>; blank lines still split paragraphs */ -}}
-    {{- $md = replaceRE `\n` "  \n" $md }}
-    <div class="footer-meta">
-        {{ $.RenderString (dict "display" "block") $md }}
-    </div>
+	{{- $md := replace . "{year}" (string now.Year) }}
+	{{- $md = replace $md "{title}" site.Title }}
+	{{- /* Two trailing spaces make each line break a hard <br>; blank lines still split paragraphs */ -}}
+	{{- $md = replaceRE `\n` "  \n" $md }}
+	<div class="footer-meta">
+		{{ $.RenderString (dict "display" "block") $md }}
+	</div>
 {{- else }}
-    <p class="footer-meta">
-        {{ i18n "footer_thanks" | default "Thanks for visiting!" }}
-        <br>
-        {{ i18n "footer_copyright" (dict "Year" now.Year "SiteTitle" site.Title) | default (printf "Copyright (c) %d %s. All rights reserved." now.Year site.Title) }}
-    </p>
+	<p class="footer-meta">
+		{{ i18n "footer_thanks" | default "Thanks for visiting!" }}
+		<br>
+		{{ i18n "footer_copyright" (dict "Year" now.Year "SiteTitle" site.Title) | default (printf "Copyright (c) %d %s. All rights reserved." now.Year site.Title) }}
+	</p>
 {{- end }}
 
 {{- with $cfg.badges }}
-    <div class="footer-badges">
-        {{- range . }}
-            {{- $imgUrl := "" }}
-            {{- if hasPrefix .image "http" }}
-                {{- $imgUrl = .image }}
-            {{- else }}
-                {{- with (resources.Get .image | fingerprint) }}
-                    {{- $imgUrl = .RelPermalink }}
-                {{- end }}
-            {{- end }}
+	<div class="footer-badges">
+		{{- range . }}
+			{{- $imgUrl := "" }}
+			{{- if hasPrefix .image "http" }}
+				{{- $imgUrl = .image }}
+			{{- else }}
+				{{- with (resources.Get .image | fingerprint) }}
+					{{- $imgUrl = .RelPermalink }}
+				{{- end }}
+			{{- end }}
 
-            {{- if $imgUrl }}
-                {{- $altText := .alt | default (i18n "badge_default_alt" | default "Badge") }}
-                {{- if .url }}
-                    <a href="{{ .url }}" {{- if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
-                        <img class="footer-badge-img" src="{{ $imgUrl }}" alt="{{ $altText }}" />
-                    </a>
-                {{- else }}
-                    <img class="footer-badge-img" src="{{ $imgUrl }}" alt="{{ $altText }}" />
-                {{- end }}
-            {{- end }}
-        {{- end }}
-    </div>
+			{{- if $imgUrl }}
+				{{- $altText := .alt | default (i18n "badge_default_alt" | default "Badge") }}
+				{{- if .url }}
+					<a href="{{ .url }}" {{- if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
+						<img class="footer-badge-img" src="{{ $imgUrl }}" alt="{{ $altText }}" />
+					</a>
+				{{- else }}
+					<img class="footer-badge-img" src="{{ $imgUrl }}" alt="{{ $altText }}" />
+				{{- end }}
+			{{- end }}
+		{{- end }}
+	</div>
 {{- end }}

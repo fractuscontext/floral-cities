@@ -15,14 +15,12 @@ path = [
     ".github/**/*",
     "images/**/*",
     "static/**/*",
-    ".envrc",
-    ".rumdl.toml"
+    ".envrc"
 ]
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
-# Hugo templates: licensed here rather than in a header comment, because
-# djlint's reformatter re-indents multi-line {{/* */}} comments.
+# Hugo templates: licensed here rather than in a header comment in each file.
 [[annotations]]
 path = "layouts/**/*.html"
 SPDX-FileCopyrightText = "2026 Claire Tam <claire2026t@posteo.net>"

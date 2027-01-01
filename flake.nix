@@ -2,7 +2,7 @@
   description = "Floral Cities Hugo theme: dev shell, linters and GitHub Pages build";
 
   inputs = {
-    nixpkgs.url = "git+https://github.com/nixos/nixpkgs?shallow=1&ref=nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,20 +22,48 @@
         "aarch64-darwin"
       ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
+      biomeConfig =
+        pkgs:
+        pkgs.writeText "biome.json" (
+          builtins.toJSON {
+            files.includes = [
+              "**/assets/**/*.css"
+              "**/assets/**/*.js"
+              "!**/assets/css/main.css" # Hugo template, not plain CSS
+            ];
+            formatter.enabled = false;
+            linter.rules = {
+              complexity.noImportantStyles = "off";
+              style.noDescendingSpecificity = "off";
+            };
+          }
+        );
     in
     {
-      formatter = forAllSystems (pkgs: pkgs.nixfmt);
+      # Root of the current git repo, resolved when the script runs
+      lib.mkRootPath = pkgs: "$(${pkgs.git}/bin/git rev-parse --show-toplevel)";
 
-      checks = forAllSystems (pkgs: {
+      # Command that serves the site in contentDir
+      lib.mkDevServer =
+        pkgs: contentDir:
+        ''${pkgs.hugo}/bin/hugo server -DF --noHTTPCache --disableFastRender -s "${contentDir}" --baseURL http://localhost/'';
+
+      # Command that builds the site in contentDir into contentDir/output
+      lib.mkGhPages =
+        pkgs: contentDir: ''${pkgs.hugo}/bin/hugo -F --gc --minify -s "${contentDir}" -d output'';
+
+      # Lint checks for the repo in src
+      lib.mkChecks = pkgs: src: {
         pre-commit-check = git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
-          src = ./.;
+          inherit src;
           hooks = {
             nixfmt.enable = true;
-            rumdl = {
+            biome = {
               enable = true;
-              name = "Markdown lint (rumdl)";
-              entry = "${pkgs.rumdl}/bin/rumdl check";
-              types = [ "markdown" ];
+              name = "CSS and JavaScript lint (Biome)";
+              entry = "${pkgs.biome}/bin/biome lint --error-on-warnings --config-path=${biomeConfig pkgs}";
+              files = "^assets/.*\\.(css|js)$";
               pass_filenames = false;
             };
             reuse = {
@@ -44,40 +72,32 @@
               entry = "${pkgs.reuse}/bin/reuse lint";
               pass_filenames = false;
             };
-            djlint = {
+            gotmplfmt = {
               enable = true;
-              name = "Go template lint (djlint)";
-              entry = "${pkgs.djlint}/bin/djlint --profile=golang --lint --ignore=H021";
-              files = "\\.html$";
+              name = "Go template format (gotmplfmt)";
+              entry = "${pkgs.gotmplfmt-hugo}/bin/gotmplfmt -w";
+              files = "^layouts/.*\\.html$";
             };
           };
         };
-      });
+      };
+
+      formatter = forAllSystems (pkgs: pkgs.nixfmt);
+
+      checks = forAllSystems (pkgs: self.lib.mkChecks pkgs ./.);
 
       devShells = forAllSystems (
         pkgs:
         let
-          # The test site loads the theme through test-site/themes/floral-cities -> ../..
-          # Scripts resolve the repo root themselves, so they work from any directory.
-          withTestSite =
-            name: body:
-            pkgs.writeShellScriptBin name ''
-              set -euo pipefail
-              root="$(${pkgs.git}/bin/git rev-parse --show-toplevel)"
-              site="$root/test-site"
-              mkdir -p "$site/themes"
-              ln -snf ../.. "$site/themes/floral-cities"
-              ${body}
-            '';
+          contentDir = "${self.lib.mkRootPath pkgs}/test-site";
 
-          run-local-server = withTestSite "run-local-server" ''
-            exec ${pkgs.hugo}/bin/hugo server -DF --noHTTPCache --disableFastRender \
-              -s "$site" --baseURL http://localhost/ "$@"
+          run-local-server = pkgs.writeShellScriptBin "run-local-server" ''
+            exec ${self.lib.mkDevServer pkgs contentDir} "$@"
           '';
 
           # Used by .github/workflows/deploy-pages.yml; pass -b <baseURL>
-          build-github-pages = withTestSite "build-github-pages" ''
-            exec ${pkgs.hugo}/bin/hugo -F --gc --minify -s "$site" -d "$site/output" "$@"
+          build-github-pages = pkgs.writeShellScriptBin "build-github-pages" ''
+            exec ${self.lib.mkGhPages pkgs contentDir} "$@"
           '';
 
           pre-commit = self.checks.${pkgs.stdenv.hostPlatform.system}.pre-commit-check;
@@ -87,14 +107,18 @@
             packages = [
               pkgs.hugo
               pkgs.reuse
-              pkgs.rumdl
-              pkgs.djlint
+              pkgs.biome
+              pkgs.gotmplfmt-hugo
               pkgs.nixfmt
               run-local-server
               build-github-pages
             ];
             shellHook = ''
               ${pre-commit.shellHook}
+              # The test site loads the theme from this working tree
+              themes="${contentDir}/themes"
+              mkdir -p "$themes"
+              ln -snf ../.. "$themes/floral-cities"
               echo "Floral Cities shell ready: run-local-server, build-github-pages"
             '';
           };

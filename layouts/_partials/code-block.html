@@ -16,27 +16,27 @@
     accessibility checkers.
 */ -}}
 <figure class="code-wrapper">
-    <div class="code-header">
-        {{- with .title }}
-            <span class="code-file">{{ . }}</span>
-        {{- end }}
-        <span class="code-lang">{{ .label }}</span>
-        {{- range .actions }}
-            <button type="button"
-                    class="code-action"
-                    data-action="{{ . }}"
-                    data-done="{{ T (printf "code_%s_done" .) }}"
-                    hidden>{{ T (printf "code_%s" .) }}
-                {{- /* "open" leaves the page: shared external-link arrow (main.css) */ -}}
-                {{- if eq . "open" }}<span class="external-arrow" aria-hidden="true"></span>{{ end -}}
-            </button>
-        {{- end }}
-    </div>
-    <div class="code-content{{ with .class }} {{ . }}{{ end }}">
-        {{- /* Chroma adds tabindex="0" to <pre>; strip it (see note above) */ -}}
-        {{- replace .body `<pre tabindex="0"` `<pre` | safeHTML -}}
-    </div>
-    {{- with .caption }}
-        <figcaption class="code-caption">{{ . }}</figcaption>
-    {{- end }}
+	<div class="code-header">
+		{{- with .title }}
+			<span class="code-file">{{ . }}</span>
+		{{- end }}
+		<span class="code-lang">{{ .label }}</span>
+		{{- range .actions }}
+			<button type="button"
+				class="code-action"
+				data-action="{{ . }}"
+				data-done="{{ T (printf "code_%s_done" .) }}"
+				hidden>{{ T (printf "code_%s" .) }}
+				{{- /* "open" leaves the page: shared external-link arrow (main.css) */ -}}
+				{{- if eq . "open" }}<span class="external-arrow" aria-hidden="true"></span>{{ end -}}
+			</button>
+		{{- end }}
+	</div>
+	<div class="code-content{{ with .class }} {{ . }}{{ end }}">
+		{{- /* Chroma adds tabindex="0" to <pre>; strip it (see note above) */ -}}
+		{{- replace .body `<pre tabindex="0"` `<pre` | safeHTML -}}
+	</div>
+	{{- with .caption }}
+		<figcaption class="code-caption">{{ . }}</figcaption>
+	{{- end }}
 </figure>

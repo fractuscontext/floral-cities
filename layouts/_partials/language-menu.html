@@ -7,39 +7,39 @@
 */ -}}
 {{- $page := . }}
 {{- if gt (len hugo.Sites) 1 }}
-    <li class="lang-wrapper">
-        <details class="lang-menu">
-            {{- /* Win95 combo box: sunken field with the current language + raised ▼ button */ -}}
-            <summary class="lang-toggle" aria-label="{{ i18n "language" }}: {{ $page.Language.Label }}">
-                <span class="lang-current" lang="{{ $page.Language.Locale }}">{{ $page.Language.Label }}</span>
-                <span class="lang-arrow" aria-hidden="true"></span>
-            </summary>
-            <ul class="lang-list">
-                {{- range hugo.Sites }}
-                    {{- $lang := .Language }}
-                    {{- $target := $page }}
-                    {{- $translated := false }}
-                    {{- range $page.AllTranslations }}
-                        {{- if eq .Language.Lang $lang.Lang }}
-                            {{- $target = . }}
-                            {{- $translated = true }}
-                        {{- end }}
-                    {{- end }}
-                    <li>
-                        {{- if eq $lang.Lang $page.Language.Lang }}
-                            <span class="active" aria-current="true" lang="{{ $lang.Locale }}">{{ $lang.Label }}</span>
-                        {{- else if $translated }}
-                            <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}">{{ $lang.Label }}</a>
-                        {{- else }}
-                            {{- /* No translation: stay on the original */ -}}
-                            <a href="{{ $page.RelPermalink }}"
-                               class="lang-fallback"
-                               lang="{{ $lang.Locale }}"
-                               title="{{ i18n "language_fallback" (dict "Language" $page.Language.Label) }}">{{ $lang.Label }}</a>
-                        {{- end }}
-                    </li>
-                {{- end }}
-            </ul>
-        </details>
-    </li>
+	<li class="lang-wrapper">
+		<details class="lang-menu">
+			{{- /* Win95 combo box: sunken field with the current language + raised ▼ button */ -}}
+			<summary class="lang-toggle" aria-label="{{ i18n "language" }}: {{ $page.Language.Label }}">
+				<span class="lang-current" lang="{{ $page.Language.Locale }}">{{ $page.Language.Label }}</span>
+				<span class="lang-arrow" aria-hidden="true"></span>
+			</summary>
+			<ul class="lang-list">
+				{{- range hugo.Sites }}
+					{{- $lang := .Language }}
+					{{- $target := $page }}
+					{{- $translated := false }}
+					{{- range $page.AllTranslations }}
+						{{- if eq .Language.Lang $lang.Lang }}
+							{{- $target = . }}
+							{{- $translated = true }}
+						{{- end }}
+					{{- end }}
+					<li>
+						{{- if eq $lang.Lang $page.Language.Lang }}
+							<span class="active" aria-current="true" lang="{{ $lang.Locale }}">{{ $lang.Label }}</span>
+						{{- else if $translated }}
+							<a href="{{ $target.RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}">{{ $lang.Label }}</a>
+						{{- else }}
+							{{- /* No translation: stay on the original */ -}}
+							<a href="{{ $page.RelPermalink }}"
+								class="lang-fallback"
+								lang="{{ $lang.Locale }}"
+								title="{{ i18n "language_fallback" (dict "Language" $page.Language.Label) }}">{{ $lang.Label }}</a>
+						{{- end }}
+					</li>
+				{{- end }}
+			</ul>
+		</details>
+	</li>
 {{- end }}

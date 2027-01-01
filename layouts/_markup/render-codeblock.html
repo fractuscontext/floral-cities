@@ -1,8 +1,9 @@
 {{- /* noClasses=false: emit .chroma classes so syntax colours come from
        syntax-light.css / syntax-dark.css and follow the theme toggle */ -}}
 {{- partial "code-block.html" (dict
-    "label" .Type
-    "title" .Attributes.title
-    "actions" (slice "copy")
-    "body" (transform.HighlightCodeBlock . (merge .Options (dict "noClasses" false))).Wrapped
-) -}}
+	"label" .Type
+	"title" .Attributes.title
+	"actions" (slice "copy")
+	"body" (transform.HighlightCodeBlock . (merge .Options (dict "noClasses" false))).Wrapped
+)
+-}}
