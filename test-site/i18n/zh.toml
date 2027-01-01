@@ -5,12 +5,6 @@
 [back_to_top]
 other = "回到顶部"
 
-[footer_thanks]
-other = "感谢来访！"
-
-[footer_copyright]
-other = "版权所有 (c) {{ .Year }} {{ .SiteTitle }}。保留所有权利。"
-
 [badge_default_alt]
 other = "徽章"
 

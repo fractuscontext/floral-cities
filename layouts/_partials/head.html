@@ -31,8 +31,8 @@ language by weight (normally defaultContentLanguage). -->
 <!-- force Hugo to parse the page content before building the head -->
 {{- $noop := .WordCount }}
 
-<!-- Check if the passthrough hook found math, or if it's a list page -->
-{{- if or (.Page.Store.Get "hasMath") (not .IsPage) }}
+<!-- Check if the passthrough hook found math -->
+{{- if .Page.Store.Get "hasMath" }}
 	<link rel="stylesheet"
 		href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css"
 		crossorigin="anonymous">

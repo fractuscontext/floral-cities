@@ -110,12 +110,6 @@ params:
 
   footer:
     separator: images/cat_separator.gif         # omit for a plain <hr>
-    # Markdown: line breaks are kept, bare URLs are linked, {year} and {title} are filled in
-    text: |
-      Thanks for visiting!
-
-      Questions? See [About](/about/)
-      Copyright {year} {title}
     badges:                                     # 88x31 buttons; remove to hide
       - image: images/pride_flag.gif            # local asset or https:// URL
         alt: "Rainbow flag"
@@ -151,6 +145,20 @@ translationKey: "my-post"
 
 The homepage is `content/_index.md`; its title is shown above the content, or hidden with `title: ''`.
 
+The footer text is `content/footer.md`. Line breaks are kept, bare URLs are linked, and `{year}` and `{title}` are filled in:
+
+```markdown
+---
+title: Footer
+build: {render: never, list: never}   # don't publish it as a page of its own
+---
+
+Thanks for visiting!
+
+Questions? See [About](/about/)
+Copyright {year} {title}
+```
+
 To set the font for one paragraph in another language, put `{lang="ja"}` (or `zh-TW`, `ko`, …) on the line after it.
 
 ## Multilingual sites
@@ -162,7 +170,7 @@ Add a `languages` block to `hugo.yaml` (see above). Each language gets its own h
 - **Translated pages** show "Also in: [ Catalan ]" under the title, and get `hreflang` and `og:locale:alternate` tags for search engines and link previews.
 - **Missing pages** under a language prefix (e.g. `/ca/writings/old-post/`) redirect to the same page in the default language when it exists; otherwise the 404 page shows.
 - **Menus** are set per language, under `languages.<lang>.menus`.
-- **The footer** can be translated under `languages.<lang>.params.footer`. Set only the keys that differ (usually `text`); the separator and badges carry over from the main `params.footer`.
+- **The footer** is translated in `content/footer.<lang>.md`. A language without one uses the default language's footer. The separator and badges are shared.
 
 ### Translating the interface
 

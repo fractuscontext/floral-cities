@@ -1,26 +1,18 @@
 {{- /*
-    Site footer, configured under params.footer in hugo.yaml:
+    Site footer. The text is content/footer.md; the rest is params.footer in hugo.yaml:
 
         footer:
           separator: images/cat_separator.gif   # asset image above the footer; omit for a plain <hr>
-          text: |                               # Markdown
-            Thanks for visiting!
-
-            Copyright {year} {title}
-            https://example.org/
           badges:                               # 88x31 buttons; omit to hide
             - image: images/pride_flag.gif      # asset path or https:// URL
               alt: "Rainbow flag"               # optional
               url: "https://example.org/"       # optional
 
-    text is Markdown: a blank line starts a new paragraph, and each line break
-    is kept as a <br>. Bare URLs become links, and [text](url) and inline HTML
-    work too. {year} and {title} are replaced with the current year and the
-    site title. Without text, the footer shows the footer_thanks and
-    footer_copyright i18n strings.
+    In footer.md, each line break is kept as a <br>, and {year} and {title} are
+    replaced with the current year and the site title. Leave it empty for no text.
 
-    For a different footer per language, set params.footer under
-    languages.<lang>.params.
+    Translations are footer.<lang>.md; a language without one uses the default
+    language's footer.
 */ -}}
 
 {{- $cfg := site.Params.footer | default dict }}
@@ -36,23 +28,18 @@
 {{- end }}
 
 <p class="footer-meta">
-	<a href="#">{{ i18n "back_to_top" | default "top" }}</a>
+	<a href="#">{{ i18n "back_to_top" }}</a>
 </p>
 
-{{- with $cfg.text }}
+{{- $page := or (site.GetPage "/footer") (hugo.Sites.Default.GetPage "/footer") }}
+{{- with $page.RawContent }}
 	{{- $md := replace . "{year}" (string now.Year) }}
 	{{- $md = replace $md "{title}" site.Title }}
 	{{- /* Two trailing spaces make each line break a hard <br>; blank lines still split paragraphs */ -}}
 	{{- $md = replaceRE `\n` "  \n" $md }}
 	<div class="footer-meta">
-		{{ $.RenderString (dict "display" "block") $md }}
+		{{ $page.RenderString (dict "display" "block") $md }}
 	</div>
-{{- else }}
-	<p class="footer-meta">
-		{{ i18n "footer_thanks" | default "Thanks for visiting!" }}
-		<br>
-		{{ i18n "footer_copyright" (dict "Year" now.Year "SiteTitle" site.Title) | default (printf "Copyright (c) %d %s. All rights reserved." now.Year site.Title) }}
-	</p>
 {{- end }}
 
 {{- with $cfg.badges }}
@@ -68,7 +55,7 @@
 			{{- end }}
 
 			{{- if $imgUrl }}
-				{{- $altText := .alt | default (i18n "badge_default_alt" | default "Badge") }}
+				{{- $altText := .alt | default (i18n "badge_default_alt") }}
 				{{- if .url }}
 					<a href="{{ .url }}" {{- if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
 						<img class="footer-badge-img" src="{{ $imgUrl }}" alt="{{ $altText }}" />

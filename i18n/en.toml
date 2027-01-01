@@ -5,12 +5,6 @@
 [back_to_top]
 other = "top"
 
-[footer_thanks]
-other = "Thanks for visiting!"
-
-[footer_copyright]
-other = "Copyright (c) {{ .Year }} {{ .SiteTitle }}. All rights reserved."
-
 [badge_default_alt]
 other = "Badge"
 

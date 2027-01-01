@@ -9,7 +9,6 @@ SPDX-License-Identifier: MIT
 
 /* WebKit Base */
 .code-content::-webkit-scrollbar,
-.math-scroll-wrapper::-webkit-scrollbar,
 table::-webkit-scrollbar {
     height: 16px;
     width: 0px;
@@ -17,7 +16,6 @@ table::-webkit-scrollbar {
 
 /* The Track (Checkerboard dither) */
 .code-content::-webkit-scrollbar-track,
-.math-scroll-wrapper::-webkit-scrollbar-track,
 table::-webkit-scrollbar-track {
     background-color: var(--color-code-header-bg);
     background-image:
@@ -29,7 +27,6 @@ table::-webkit-scrollbar-track {
 
 /* The Thumb */
 .code-content::-webkit-scrollbar-thumb,
-.math-scroll-wrapper::-webkit-scrollbar-thumb,
 table::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-face);
     border-top: 2px solid var(--scrollbar-bevel-light);
@@ -39,14 +36,12 @@ table::-webkit-scrollbar-thumb {
 }
 
 .code-content::-webkit-scrollbar-thumb:active,
-.math-scroll-wrapper::-webkit-scrollbar-thumb:active,
 table::-webkit-scrollbar-thumb:active {
     background-color: var(--scrollbar-face-active);
 }
 
 /* End Buttons */
 .code-content::-webkit-scrollbar-button,
-.math-scroll-wrapper::-webkit-scrollbar-button,
 table::-webkit-scrollbar-button {
     display: block;
     width: 16px;
@@ -59,16 +54,13 @@ table::-webkit-scrollbar-button {
 }
 
 .code-content::-webkit-scrollbar-button:horizontal:start:increment,
-.math-scroll-wrapper::-webkit-scrollbar-button:horizontal:start:increment,
 .code-content::-webkit-scrollbar-button:horizontal:end:decrement,
-.math-scroll-wrapper::-webkit-scrollbar-button:horizontal:end:decrement,
 table::-webkit-scrollbar-button:horizontal:start:increment,
 table::-webkit-scrollbar-button:horizontal:end:decrement {
     display: none;
 }
 
 .code-content::-webkit-scrollbar-button:active,
-.math-scroll-wrapper::-webkit-scrollbar-button:active,
 table::-webkit-scrollbar-button:active {
     border-top: 2px solid var(--scrollbar-bevel-dark);
     border-left: 2px solid var(--scrollbar-bevel-dark);
@@ -78,7 +70,6 @@ table::-webkit-scrollbar-button:active {
 }
 
 .code-content::-webkit-scrollbar-button:horizontal:decrement,
-.math-scroll-wrapper::-webkit-scrollbar-button:horizontal:decrement,
 table::-webkit-scrollbar-button:horizontal:decrement {
     background-image: var(--scrollbar-arrow-left);
     background-repeat: no-repeat;
@@ -86,7 +77,6 @@ table::-webkit-scrollbar-button:horizontal:decrement {
 }
 
 .code-content::-webkit-scrollbar-button:horizontal:increment,
-.math-scroll-wrapper::-webkit-scrollbar-button:horizontal:increment,
 table::-webkit-scrollbar-button:horizontal:increment {
     background-image: var(--scrollbar-arrow-right);
     background-repeat: no-repeat;
@@ -94,7 +84,6 @@ table::-webkit-scrollbar-button:horizontal:increment {
 }
 
 .code-content::-webkit-scrollbar-corner,
-.math-scroll-wrapper::-webkit-scrollbar-corner,
 table::-webkit-scrollbar-corner {
     background-color: var(--color-code-header-bg);
 }
