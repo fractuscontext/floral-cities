@@ -12,11 +12,10 @@ SPDX-License-Identifier: MIT
        Full 87px from ~1240px wide, scaling down to 28px on phones
        (~28px at 390px, ~54px at 768px). The left margin below follows it. */
     --eyelet-width: clamp(28px, 7vw, 87px);
-    /* Clear the strip, plus a gap that shrinks to nothing on narrow screens
-       (0 up to 800px wide, ~76px on a landscape iPad, capped at 144px from 1520px),
-       so the text isn't stuck to the left on tablets and small laptops.
-       The content's own side padding keeps text off the lace. */
-    --layout-margin-left: calc(var(--eyelet-width) + clamp(0px, 20vw - 10rem, 9rem));
+    /* Starts at the strip, grows with the window's width, and stops at a fifth
+       of its height. Squarer windows (3:2, iPads) are taller for their width,
+       so their text sits closer to the middle than on 16:9. */
+    --layout-margin-left: clamp(var(--eyelet-width), 25vw - 9rem, 18vh);
     /* Side padding: 5% on wide screens, down to ~12px on phones */
     --layout-padding: 20px clamp(0.5rem, 6vw - 0.75rem, 5%);
     --layout-max-width: 80ch;
